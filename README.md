@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌱 잔디 습관 트래커 (habit-grass)
 
-## Getting Started
+> 매일 체크하면 GitHub 잔디처럼 칸이 채워지는 습관 관리 앱.
+> 연속으로 채울수록 더 진해지는 나만의 잔디밭을 가꿔보세요!
 
-First, run the development server:
+매일 작은 습관 하나를 체크할 때마다 칸이 초록으로 물듭니다. 며칠 연속으로 채우면
+칸이 점점 진해져서, 한눈에 "내가 얼마나 꾸준했는지"가 보여요. 보기만 해도 뿌듯한
+잔디밭을 만들어보세요. 🪴
+
+## ✨ 주요 기능
+
+- 🟩 **GitHub 잔디 스타일 히트맵** — 습관별로 최근 약 6개월(26주)을 요일 × 주 그리드로 표시
+- 🔥 **연속(streak) 카운터** — 현재 연속 일수 + 최장 기록을 카드마다 표시
+- 🌗 **강도(intensity) 단계** — 연속으로 오래 채울수록 칸이 더 진하게 물들어요
+- ✅ **오늘 칸 클릭 토글** — 오늘 칸(흰 테두리)을 누르거나 "오늘 체크" 버튼으로 완료/취소
+- 📊 **오늘 N/M 완료** — 전체 습관 중 오늘 몇 개를 끝냈는지 진행 바로 한눈에
+- ➕ **습관 추가/삭제** — 이름 + 이모지 + 색상(8종 팔레트)으로 나만의 습관 구성
+- 💬 **hover 툴팁** — 칸에 마우스를 올리면 날짜와 완료 여부를 알려줘요
+- 💾 **localStorage 영속** — 데이터는 이 브라우저에만 저장돼요 (서버·로그인 없음)
+- 📱 **반응형 + 다크 테마** — 모바일/데스크톱 모두 깔끔하게
+
+> 첫 실행 시 예시 습관 3개(운동 🏃 · 독서 📖 · 명상 🧘)와 샘플 잔디가 미리 채워져
+> 있어서 바로 분위기를 느낄 수 있어요.
+
+## 🧰 기술 스택
+
+- **Next.js (App Router)** + **TypeScript**
+- **Tailwind CSS v4**
+- 클라이언트 전용 (서버 액션·DB·외부 API 없음), 상태 영속은 `localStorage`
+- 차트 라이브러리 없이 직접 만든 인라인 히트맵
+
+## 🚀 실행 방법
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+개발 서버가 뜨면 브라우저에서 [http://localhost:3000](http://localhost:3000) 으로 접속하세요.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+프로덕션 빌드는 아래로 확인할 수 있어요.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## 📸 스크린샷
 
-To learn more about Next.js, take a look at the following resources:
+> _여기에 스크린샷을 넣어주세요._
+>
+> ![잔디 습관 트래커 스크린샷](./docs/screenshot.png)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📝 사용 팁
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- 오늘 칸은 **흰 테두리**로 표시돼요. 칸을 직접 누르거나 카드의 **"오늘 체크"** 버튼으로 토글하세요.
+- 카드에 마우스를 올리면 **삭제(🗑️)** 버튼이 나타나요.
+- 데이터를 초기화하려면 브라우저의 localStorage(`habit-grass:v1`)를 비우면 됩니다.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+작게 시작해서 꾸준히. 오늘도 한 칸! 🌱
